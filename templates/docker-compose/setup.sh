@@ -209,6 +209,13 @@ check_make() {
   fi
 }
 
+check_openssl() {
+  if ! check_command openssl; then
+    printf "error: Install openssl for your distro.\n"
+    exit 1
+  fi
+}
+
 escape_re() {
   IFS= read -d '' -r < <(sed -e ':a' -e '$!{N;ba' -e '}' -e 's/[&/\]/\\&/g; s/\n/\\&/g' <<<"$1")
   printf %s "${REPLY%$'\n'}"
@@ -268,6 +275,7 @@ check_docker
 check_docker_compose
 check_git
 check_make
+check_openssl
 echo
 configure
 make -f Makefile.dist ${target}

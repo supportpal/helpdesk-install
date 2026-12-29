@@ -2,6 +2,10 @@ SELF_FILENAME := $(word $(words $(MAKEFILE_LIST)),$(MAKEFILE_LIST))
 
 include .env
 
+# Make creates a missing .env from .env.dist (new installs, or after git pull removed the old tracked one).
+.env:
+	key=$$(openssl rand -hex 32) && sed "s/^MEILISEARCH_KEY=.*/MEILISEARCH_KEY=$$key/" .env.dist > $@
+
 DOCKER_BIN=docker
 DOCKER_COMPOSE_BIN=docker compose
 GIT_BIN=git

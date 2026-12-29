@@ -21,7 +21,7 @@ services:
 
     supportpal:
         container_name: '${WEB_SERVICE_NAME}'
-        image: 'public.ecr.aws/supportpal/helpdesk:${APP_VERSION}'
+        image: 'public.ecr.aws/supportpal/helpdesk:6.2.0'
         restart: always
         depends_on:
             - db
@@ -67,7 +67,7 @@ services:
 
     supportpal_websockets:
         container_name: '${WS_SERVICE_NAME}'
-        image: 'public.ecr.aws/supportpal/helpdesk:${APP_VERSION}'
+        image: 'public.ecr.aws/supportpal/helpdesk:6.2.0'
         restart: always
         depends_on:
             - db
@@ -95,7 +95,7 @@ services:
 
     supportpal_mq:
         container_name: '${MQ_SERVICE_NAME}'
-        image: 'public.ecr.aws/supportpal/helpdesk:${APP_VERSION}'
+        image: 'public.ecr.aws/supportpal/helpdesk:6.2.0'
         restart: always
         depends_on:
             - db
